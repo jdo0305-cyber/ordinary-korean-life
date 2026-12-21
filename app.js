@@ -5,6 +5,7 @@
    3. Reading progress bar + TOC highlighting on guide pages
    4. Contact form: opens the visitor's email app (no backend required)
    5. Footer year
+   6. Footer visitor counter (Today / Total)
    ========================================================================== */
 
 (function () {
@@ -184,4 +185,105 @@
   Array.prototype.forEach.call(doc.querySelectorAll("[data-year]"), function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  /* ---------- 6. Footer visitor counter (Today / Total) ---------- */
+  var todayEl = doc.getElementById("visit-today");
+  var totalEl = doc.getElementById("visit-total");
+  if (todayEl || totalEl) {
+    var COUNTER_API = "https://abacus.jasoncameron.dev";
+    var COUNTER_NS = "ordinary-korean-life-jdo0305";
+    var COUNTER_CACHE_KEY = "okl-visitor-counter";
+
+    var pad2 = function (n) { return n < 10 ? "0" + n : String(n); };
+    var now = new Date();
+    var todayDate = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+    var todayKey = "today-" + todayDate;
+
+    var formatCount = function (n) {
+      try { return Number(n).toLocaleString("en-US"); } catch (e) { return String(n); }
+    };
+
+    var readCache = function () {
+      try {
+        var raw = window.sessionStorage.getItem(COUNTER_CACHE_KEY);
+        var data = raw ? JSON.parse(raw) : null;
+        return data && typeof data === "object" ? data : {};
+      } catch (e) { return {}; }
+    };
+    var writeCache = function (data) {
+      try { window.sessionStorage.setItem(COUNTER_CACHE_KEY, JSON.stringify(data)); } catch (e) { /* storage unavailable */ }
+    };
+
+    var cache = readCache();
+
+    var paint = function (el, value) {
+      if (!el) return;
+      if (typeof value === "number" && isFinite(value)) el.textContent = formatCount(value);
+      else el.textContent = "—";
+    };
+
+    var requestCount = function (action, key) {
+      return new Promise(function (resolve, reject) {
+        var controller = "AbortController" in window ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (controller) controller.abort();
+          reject(new Error("timeout"));
+        }, 6000);
+        fetch(COUNTER_API + "/" + action + "/" + COUNTER_NS + "/" + encodeURIComponent(key), {
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || typeof data.value !== "number" || !isFinite(data.value)) {
+              throw new Error("Unexpected response");
+            }
+            clearTimeout(timer);
+            resolve(data.value);
+          })
+          .catch(function (err) {
+            clearTimeout(timer);
+            reject(err);
+          });
+      });
+    };
+
+    // Show values already counted in this tab session right away.
+    if (cache.totalCounted && typeof cache.total === "number") paint(totalEl, cache.total);
+    if (cache.todayDate === todayDate && cache.todayCounted && typeof cache.today === "number") {
+      paint(todayEl, cache.today);
+    }
+
+    // Total: increment once per tab session; reuse the stored value afterwards.
+    if (!(cache.totalCounted && typeof cache.total === "number")) {
+      requestCount("hit", "total")
+        .then(function (value) {
+          cache.total = value;
+          cache.totalCounted = true;
+          writeCache(cache);
+          paint(totalEl, value);
+        })
+        .catch(function () {
+          if (typeof cache.total !== "number") paint(totalEl, null);
+        });
+    }
+
+    // Today: increment once per day per tab session; reuse the stored value afterwards.
+    if (!(cache.todayDate === todayDate && cache.todayCounted && typeof cache.today === "number")) {
+      requestCount("hit", todayKey)
+        .then(function (value) {
+          cache.todayDate = todayDate;
+          cache.today = value;
+          cache.todayCounted = true;
+          writeCache(cache);
+          paint(todayEl, value);
+        })
+        .catch(function () {
+          if (!(cache.todayDate === todayDate && typeof cache.today === "number")) paint(todayEl, null);
+        });
+    }
+  }
 })();

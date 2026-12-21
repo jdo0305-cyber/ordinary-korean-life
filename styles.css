@@ -647,6 +647,13 @@ figure { margin-left: 0; margin-right: 0; }
   font-size: .8rem; color: #9e998c;
 }
 .footer-bottom p { margin: 0; font-size: .8rem; }
+.footer-visitors {
+  display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
+  padding: .3rem .78rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px;
+  background: rgba(255, 255, 255, .05); color: #a9a394; font-size: .76rem;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums;
+}
+.footer-visitors span { color: #f4efe3; font-weight: 700; }
 @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 1.8rem; padding: 42px 0 26px; } }
 @media (max-width: 560px) { .footer-inner { grid-template-columns: 1fr; } }
 
