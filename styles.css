@@ -435,6 +435,27 @@ a.badge:hover { filter: brightness(.93); }
 .photo figcaption { padding: .7rem .95rem; font-size: .84rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); }
 .guide-card > .photo { margin: 0; border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
 .guide-card > .photo img { aspect-ratio: 16 / 10; object-position: center 45%; }
+
+/* Featured story on the home page — spans the row, photo beside the text */
+.guide-card--featured {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-rows: auto 1fr;
+}
+.guide-card--featured > .photo {
+  grid-row: 1 / span 2; min-height: 100%;
+  border-bottom: 0; border-right: 1px solid var(--line);
+}
+.guide-card--featured > .photo img { height: 100%; aspect-ratio: auto; min-height: 340px; }
+.guide-card--featured .guide-card-top { align-self: end; padding-top: 1.8rem; }
+.guide-card--featured .guide-card-body { padding-top: .65rem; }
+.guide-card--featured h3 { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
+.guide-card--featured p { font-size: .98rem; }
+@media (max-width: 960px) {
+  .guide-card--featured { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .guide-card--featured > .photo { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .guide-card--featured > .photo img { height: auto; aspect-ratio: 16 / 10; min-height: 0; }
+  .guide-card--featured .guide-card-top { padding-top: 1.3rem; }
+}
 .photo figcaption strong { color: var(--ink); }
 figure { margin-left: 0; margin-right: 0; }
 
