@@ -51,8 +51,8 @@ Navigation is intentionally simple: **Home · Stories · About · Contact**. Cat
 ## Before you publish — 3 quick checks
 
 1. **Site name.** Confirmed brand: **Ordinary Korean Life** (logo mark `OK`, logo text `Ordinary <em>Korean</em> Life`). To change it later, search and replace both `Ordinary Korean Life` and the logo markup in all `.html` files and README.
-2. **Domain.** All canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` point to `https://ordinarykoreanlife.com`. If you ever change the domain, replace it everywhere:
-   `sed -i 's|https://ordinarykoreanlife.com|https://your-new-domain.com|g' *.html guides/*.html sitemap.xml robots.txt`
+2. **Domain.** All canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` point to the live Workers URL `https://ordinary-korean-life.jdo0305.workers.dev`. If you ever move to a custom domain, replace it everywhere:
+   `sed -i 's|https://ordinary-korean-life.jdo0305.workers.dev|https://your-new-domain.com|g' *.html guides/*.html sitemap.xml robots.txt`
 3. **Contact email.** The site uses `hello@ordinarykoreanlife.com` (3 places in `contact.html`: link text, `mailto:` link, form `data-recipient`; also in `privacy.html` and `terms.html`). Make sure that mailbox exists before you submit to AdSense. The contact form opens the visitor's email app via `mailto:` — no backend needed.
 
 ## Deploy
