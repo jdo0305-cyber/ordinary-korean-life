@@ -459,6 +459,20 @@ a.badge:hover { filter: brightness(.93); }
 .photo figcaption strong { color: var(--ink); }
 figure { margin-left: 0; margin-right: 0; }
 
+/* Short portrait video clips in the photo journal */
+.video-card {
+  margin: 0 0 1.6rem; border-radius: var(--radius); overflow: hidden;
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.video-card video {
+  display: block; width: auto; max-width: 100%; height: auto;
+  max-height: min(72vh, 640px); aspect-ratio: 9 / 16;
+  margin: 0 auto; background: var(--ink);
+}
+.video-card figcaption { padding: .7rem .95rem; font-size: .84rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); }
+.video-card figcaption strong { color: var(--ink); }
+@media (max-width: 640px) { .video-card video { width: 100%; max-height: none; } }
+
 /* Photo-slot strip on the home page "how it works" block */
 .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 1.4rem; }
 @media (max-width: 900px) { .how-grid { grid-template-columns: 1fr; } }
