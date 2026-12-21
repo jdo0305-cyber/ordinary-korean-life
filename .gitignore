@@ -1,0 +1,6 @@
+# QA / preview screenshots (local only — not needed for the deployed site)
+preview-*.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

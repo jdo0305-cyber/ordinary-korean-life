@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace https://ordinarykoreanlife.com with your final domain before submitting to Google Search Console.
+Sitemap: https://ordinarykoreanlife.com/sitemap.xml

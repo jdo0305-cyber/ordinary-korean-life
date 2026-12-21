@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Ordinary Korean Life — small, dependency-free interactions
+   1. Mobile navigation toggle
+   2. Guide category filter on the home page (also honours ?cat=... in the URL)
+   3. Reading progress bar + TOC highlighting on guide pages
+   4. Contact form: opens the visitor's email app (no backend required)
+   5. Footer year
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var doc = document;
+
+  /* ---------- 1. Mobile navigation ---------- */
+  var navToggle = doc.querySelector(".nav-toggle");
+  var primaryNav = doc.getElementById("primary-nav");
+
+  function setNav(open) {
+    if (!navToggle || !primaryNav) return;
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    primaryNav.classList.toggle("is-open", open);
+  }
+
+  if (navToggle && primaryNav) {
+    navToggle.addEventListener("click", function () {
+      var open = navToggle.getAttribute("aria-expanded") !== "true";
+      setNav(open);
+    });
+    primaryNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setNav(false);
+    });
+    doc.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+    doc.addEventListener("click", function (event) {
+      if (
+        navToggle.getAttribute("aria-expanded") === "true" &&
+        !event.target.closest(".site-header")
+      ) {
+        setNav(false);
+      }
+    });
+  }
+
+  /* ---------- 2. Category filter (home page) ---------- */
+  var chips = Array.prototype.slice.call(doc.querySelectorAll(".chip[data-filter]"));
+  var cards = Array.prototype.slice.call(doc.querySelectorAll(".guide-card[data-categories]"));
+  var filterStatus = doc.querySelector("[data-filter-status]");
+  var emptyState = doc.querySelector("[data-empty-state]");
+
+  var LABELS = {
+    "all": "All stories",
+    "morning-commute": "Morning & Commute",
+    "home-table": "Home & Table",
+    "work-neighborhood": "Work & Neighborhood",
+    "weekends-family": "Weekends & Family"
+  };
+
+  function applyFilter(key, opts) {
+    opts = opts || {};
+    if (!cards.length) return;
+    if (!LABELS[key]) key = "all";
+
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+      var match = key === "all" || cats.indexOf(key) !== -1;
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === key ? "true" : "false");
+    });
+
+    if (filterStatus) {
+      filterStatus.textContent =
+        key === "all"
+          ? "Showing all " + shown + " stories"
+          : "Showing " + shown + " stor" + (shown === 1 ? "y" : "ies") + " in " + LABELS[key];
+    }
+    if (emptyState) emptyState.hidden = shown !== 0;
+
+    if (opts.updateUrl !== false && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      if (key === "all") url.searchParams.delete("cat");
+      else url.searchParams.set("cat", key);
+      url.hash = opts.keepHash === false ? "" : "guides";
+      window.history.replaceState(null, "", url.toString());
+    }
+  }
+
+  if (chips.length && cards.length) {
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        applyFilter(chip.getAttribute("data-filter"), { keepHash: false });
+      });
+    });
+
+    var initial = "all";
+    try {
+      var param = new URLSearchParams(window.location.search).get("cat");
+      if (param && LABELS[param]) initial = param;
+    } catch (e) { /* very old browser: fall back to all */ }
+    applyFilter(initial, { updateUrl: false });
+  }
+
+  /* ---------- 3. Reading progress + TOC active state ---------- */
+  var progressFill = doc.querySelector(".progress-bar span");
+  if (progressFill) {
+    var updateProgress = function () {
+      var scrollTop = window.scrollY || doc.documentElement.scrollTop;
+      var height = doc.documentElement.scrollHeight - window.innerHeight;
+      var pct = height > 0 ? Math.min(100, Math.max(0, (scrollTop / height) * 100)) : 0;
+      progressFill.style.width = pct + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+
+  var tocLinks = Array.prototype.slice.call(doc.querySelectorAll(".toc a[href^='#']"));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var linkFor = {};
+    tocLinks.forEach(function (link) {
+      linkFor[link.getAttribute("href").slice(1)] = link;
+    });
+    var headings = tocLinks
+      .map(function (link) { return doc.getElementById(link.getAttribute("href").slice(1)); })
+      .filter(Boolean);
+
+    var setActive = function (id) {
+      tocLinks.forEach(function (link) {
+        link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+      });
+    };
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
+    );
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+
+  /* ---------- 4. Contact form (mailto) ---------- */
+  var mailForm = doc.querySelector("form[data-mailto-form]");
+  if (mailForm) {
+    mailForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var to = mailForm.getAttribute("data-recipient") || "";
+      var name = (mailForm.elements.name && mailForm.elements.name.value || "").trim();
+      var email = (mailForm.elements.email && mailForm.elements.email.value || "").trim();
+      var topic = (mailForm.elements.topic && mailForm.elements.topic.value || "General question").trim();
+      var message = (mailForm.elements.message && mailForm.elements.message.value || "").trim();
+      var status = mailForm.querySelector(".form-status");
+
+      if (!name || !email || !message) {
+        if (status) {
+          status.textContent = "Please fill in your name, email address and message.";
+          status.style.color = "#9e3920";
+        }
+        return;
+      }
+      var subject = "[Ordinary Korean Life] " + topic;
+      var body = message + "\n\n— " + name + "\n" + email;
+      var href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = href;
+      if (status) {
+        status.style.color = "";
+        status.textContent = "Opening your email app… If nothing happens, please email us directly at " + to + ".";
+      }
+    });
+  }
+
+  /* ---------- 5. Footer year ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-year]"), function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+})();
