@@ -1,7 +1,7 @@
 # Ordinary Korean Life — Ordinary Daily Life in Korea (Cloudflare Pages ready)
 
 **Ordinary Daily Life in Korea — Real Photos, Real Stories.**
-An English-language photo journal about everyday life in Korea, written by an ordinary working family in Pohang.
+An English-language photo journal about ordinary family life in Korea — everyday routines and weekend and seasonal outings — written by an ordinary working dad in Pohang (byline: "J., a dad in Pohang").
 
 Pure static HTML + CSS + a small vanilla JS file. No build step, no framework, no external fonts or trackers. Upload the folder as-is and it runs on Cloudflare Pages (or Cloudflare Workers static assets via `wrangler.jsonc`).
 
@@ -21,13 +21,14 @@ A regular Korean dad takes photos of his ordinary week → we turn each photo se
 korea-local-guide/
 ├── index.html                                 Home: hero, featured photo story, about + how-it-works
 ├── styles.css                                 All styles (responsive, dark header, editorial layout)
-├── app.js                                     Mobile menu, reading progress, TOC highlight, contact mailto form, footer year, visitor counter
+├── app.js                                     Mobile menu, reading progress, TOC highlight, legacy mailto form handler, footer year, visitor counter
 ├── favicon.svg                                Site icon
 ├── assets/og-default.png                      Default Open Graph / Twitter image (1200×630)
 ├── assets/photos/jeju-spring-01.jpg … 08.jpg  Real family photos used in the Jeju spring story
 ├── about.html                                 About (AdSense required page)
-├── contact.html                               Contact: email placeholder + form UI (AdSense required page)
-├── privacy.html                               Privacy Policy incl. Google AdSense / third-party cookie disclosure + photo policy
+├── contact.html                               Contact: Instagram DM (@ordinary.korean.life); email to return once a domain mailbox is live
+├── privacy.html                               Privacy Policy incl. photo policy and conditional (future) advertising disclosure
+├── 404.html                                   Styled 404 page (Cloudflare assets not_found_handling: 404-page)
 ├── terms.html                                 Terms of Use
 ├── guides/
 │   └── korean-family-jeju-spring.html         Late March in Jeju: Korea's Earliest Camellias, Canola Fields & Volcanic Coast
@@ -42,18 +43,18 @@ Navigation is intentionally simple: **Home · Stories · About · Contact**. Cat
 ## Adding a new photo story
 
 1. Copy `guides/korean-family-jeju-spring.html` and replace the content (keep `<head>` meta, JSON-LD, breadcrumb, `.article-body`, sources and author box).
-2. In the new file, update: `<title>`, description, canonical, `og:*`, JSON-LD URLs, H1, dek, date, read time, photo count, and the `← Back to all stories` link.
+2. In the new file, update: `<title>`, description, canonical, `og:*`, JSON-LD URLs, H1, dek, `Photographed <Month Year> · Published <date>` line, read time, photo count, and the `← Back to all stories` link. Use **extensionless clean URLs** (`/guides/<slug>`, `/about`, `/contact`, `/privacy`, `/terms`, `/`) for canonical, `og:url`, JSON-LD and internal links — Cloudflare 307-redirects `.html` paths.
 3. Put the processed photos in `assets/photos/` (JPG/WebP, longest side 1,600 px, EXIF/GPS metadata removed; blur any faces and license plates you would not publish).
-4. In `index.html`, add an `<article class="guide-card">` inside `.card-grid` with a `<figure class="photo">` lead image, `<h3><a href="guides/…">`, summary and `.card-foot`. The newest story uses `guide-card--featured` so it spans the row and lays the photo beside the text; when more stories arrive, move that class to the newest card (or drop it) and let the grid show three cards per row.
+4. In `index.html`, add an `<article class="guide-card">` inside `.card-grid` with a `<figure class="photo">` lead image, `<h3><a href="/guides/…">`, summary and `.card-foot`. The newest story uses `guide-card--featured` so it spans the row and lays the photo beside the text; when more stories arrive, move that class to the newest card (or drop it) and let the grid show three cards per row.
 5. Add the URL to `sitemap.xml`.
-6. If you link to another story from inside a new story, add a "Keep reading" card or link back to `../index.html#stories`.
+6. If you link to another story from inside a new story, add a "Keep reading" card or link back to `/#stories`.
 
 ## Before you publish — 3 quick checks
 
 1. **Site name.** Confirmed brand: **Ordinary Korean Life** (logo mark `OK`, logo text `Ordinary <em>Korean</em> Life`). To change it later, search and replace both `Ordinary Korean Life` and the logo markup in all `.html` files and README.
 2. **Domain.** All canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` point to the live Workers URL `https://ordinary-korean-life.jdo0305.workers.dev`. If you ever move to a custom domain, replace it everywhere:
    `sed -i 's|https://ordinary-korean-life.jdo0305.workers.dev|https://your-new-domain.com|g' *.html guides/*.html sitemap.xml robots.txt`
-3. **Contact email.** The site uses `hello@ordinarykoreanlife.com` (3 places in `contact.html`: link text, `mailto:` link, form `data-recipient`; also in `privacy.html` and `terms.html`). Make sure that mailbox exists before you submit to AdSense. The contact form opens the visitor's email app via `mailto:` — no backend needed.
+3. **Contact.** Until a custom domain mailbox is connected, the contact page and legal pages point visitors to Instagram DM **@ordinary.korean.life** (the old `hello@ordinarykoreanlife.com` address bounces — do not restore it until the domain exists). When email returns, update `contact.html`, `privacy.html` and `terms.html` together.
 
 ## Deploy
 
@@ -69,7 +70,7 @@ npx wrangler deploy
 
 ## Google AdSense checklist
 
-- [ ] Make sure the `hello@ordinarykoreanlife.com` mailbox works (or change the address).
+- [ ] Make sure the contact route works (currently Instagram DM; an email mailbox once the domain is live).
 - [ ] Add the AdSense verification script to the `<head>` of every page (or inject it once via Cloudflare).
   ```html
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>

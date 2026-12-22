@@ -2,6 +2,7 @@
   "name": "ordinary-korean-life",
   "compatibility_date": "2026-12-21",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "not_found_handling": "404-page"
   }
 }
