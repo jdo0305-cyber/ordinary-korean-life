@@ -179,6 +179,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .hero {
   position: relative; overflow: hidden; color: #f4efe3;
   background:
+    linear-gradient(180deg, rgba(8, 15, 26, 0) 28%, rgba(8, 15, 26, .46) 60%, rgba(8, 15, 26, .84) 100%),
     linear-gradient(135deg, rgba(15, 23, 38, .84) 0%, rgba(18, 29, 48, .70) 55%, rgba(15, 23, 38, .88) 100%),
     url("assets/photos/jeju-spring-05.jpg") center 72% / cover no-repeat,
     #0f1d2e;
@@ -209,9 +210,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .hero h1 em { font-style: italic; color: #f6b79f; }
 .hero .lead { font-size: 1.13rem; line-height: 1.7; color: #d9d4c7; max-width: 36rem; margin-bottom: 1.8rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.1rem; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
-.hero-facts li { color: #cfc9ba; font-size: .86rem; line-height: 1.35; }
-.hero-facts strong { display: block; color: #fff; font-size: 1.25rem; font-family: var(--font-serif); font-weight: 700; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
+.hero-facts li { color: #ddd7c9; font-size: .84rem; line-height: 1.4; text-shadow: 0 1px 10px rgba(4, 10, 18, .6); text-wrap: balance; }
+.hero-facts strong {
+  display: block; margin-bottom: .15rem; color: #fff; font-size: 1.12rem; font-family: var(--font-serif);
+  font-weight: 700; letter-spacing: .005em; text-shadow: 0 1px 12px rgba(4, 10, 18, .65);
+}
 
 /* "Field notes" ticket card in hero */
 .hero-note {
@@ -246,6 +250,27 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 2.2rem; padding: 56px 22px 60px; }
+}
+@media (max-width: 560px) {
+  .hero-inner { gap: 1.9rem; padding: 36px 18px 40px; }
+  .eyebrow { gap: .4rem; margin-bottom: .8rem; font-size: .64rem; letter-spacing: .075em; }
+  .hero h1 { font-size: 2rem; margin-bottom: .8rem; }
+  .hero .lead { font-size: 1rem; line-height: 1.6; margin-bottom: 1.3rem; }
+  .hero-actions { margin-bottom: 1.3rem; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+  .hero-facts li { font-size: .74rem; }
+  .hero-facts strong { font-size: .95rem; }
+}
+@media (max-width: 480px) {
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: .5rem; }
+  .hero-actions .btn { width: 100%; padding: .7rem .3rem; font-size: .82rem; white-space: nowrap; }
+}
+@media (max-width: 370px) {
+  .hero-actions .btn { padding: .66rem .2rem; font-size: .78rem; }
+}
+@media (max-width: 340px) {
+  .hero-actions { grid-template-columns: 1fr; }
+  .hero-actions .btn { padding: .7rem .3rem; font-size: .85rem; }
 }
 
 /* ---------- Sections ---------- */
