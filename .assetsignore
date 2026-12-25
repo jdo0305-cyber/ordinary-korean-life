@@ -1,0 +1,4 @@
+.gitignore
+README.md
+wrangler.jsonc
+assets/_counttest.txt
