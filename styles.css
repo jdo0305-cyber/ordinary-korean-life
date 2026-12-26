@@ -193,9 +193,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 }
 .hero-inner {
   position: relative; z-index: 1;
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 3rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
   align-items: center; padding: 84px 22px 88px;
 }
+.hero-copy { max-width: 48rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.1rem;
   font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
@@ -217,42 +218,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   font-weight: 700; letter-spacing: .005em; text-shadow: 0 1px 12px rgba(4, 10, 18, .65);
 }
 
-/* "Field notes" ticket card in hero */
-.hero-note {
-  position: relative; background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--radius-lg);
-  padding: 1.5rem 1.5rem 1.35rem; backdrop-filter: blur(4px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, .28);
-}
-.hero-note::before {
-  content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: 1.5rem; height: 1px;
-  background: rgba(255, 255, 255, 0); /* reserved */
-}
-.hero-note h2 { color: #fdf9ef; font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: .35rem; }
-.hero-note p { color: #cfc9ba; font-size: .9rem; margin-bottom: 1rem; }
-.hero-note ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-.hero-note li { margin: 0; }
-.hero-note li a {
-  display: flex; align-items: baseline; justify-content: space-between; gap: .8rem;
-  padding: .72rem .9rem; border-radius: 12px; text-decoration: none;
-  background: rgba(15, 29, 46, .55); border: 1px solid rgba(255, 255, 255, .10);
-  color: #f4efe3; font-size: .93rem; font-weight: 550; line-height: 1.35;
-  transition: background .15s ease, border-color .15s ease;
-}
-.hero-note li a:hover { background: rgba(15, 29, 46, .85); border-color: rgba(255, 255, 255, .28); color: #fff; }
-.hero-note li a span.num {
-  flex: 0 0 auto; font-family: var(--font-serif); font-size: 1.05rem; color: #f6b79f; font-weight: 700;
-}
-.hero-note .note-foot {
-  margin: 1rem 0 0; padding-top: .85rem; border-top: 1px dashed rgba(255, 255, 255, .2);
-  font-size: .78rem; color: #b9b4a6; letter-spacing: .02em;
-}
-
 @media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 2.2rem; padding: 56px 22px 60px; }
+  .hero-inner { padding: 56px 22px 60px; }
 }
 @media (max-width: 560px) {
-  .hero-inner { gap: 1.9rem; padding: 36px 18px 40px; }
+  .hero-inner { padding: 36px 18px 40px; }
   .eyebrow { gap: .4rem; margin-bottom: .8rem; font-size: .64rem; letter-spacing: .075em; }
   .hero h1 { font-size: 2rem; margin-bottom: .8rem; }
   .hero .lead { font-size: 1rem; line-height: 1.6; margin-bottom: 1.3rem; }
@@ -369,6 +339,35 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .empty-state {
   padding: 2.2rem; text-align: center; border: 1px dashed var(--line-strong);
   border-radius: var(--radius); color: var(--muted); background: #fff;
+}
+
+/* ---------- Stories pagination (5 cards per page) ---------- */
+.pagination {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .9rem 1.5rem; margin-top: 2rem; padding-top: 1.35rem; border-top: 1px solid var(--line);
+}
+.pagination[hidden] { display: none; }
+.pagination-status { margin: 0; font-size: .84rem; color: var(--muted); letter-spacing: .01em; }
+.pagination-controls { display: flex; align-items: center; gap: .4rem; }
+.page-numbers { display: flex; align-items: center; gap: .35rem; }
+.page-btn {
+  appearance: none; font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.4rem; height: 2.4rem; padding: 0 .75rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: #fff; color: var(--ink);
+  font-size: .86rem; font-weight: 650; line-height: 1; white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.page-btn:hover:not(:disabled) { border-color: var(--ink); }
+.page-btn:disabled { opacity: .38; cursor: default; }
+.page-num.is-current { background: var(--ink); border-color: var(--ink); color: #fff; }
+.page-step { padding: 0 .95rem; }
+@media (max-width: 560px) {
+  .pagination { justify-content: center; text-align: center; }
+  .pagination-controls { gap: .3rem; }
+  .page-btn { min-width: 2.2rem; height: 2.2rem; padding: 0 .55rem; font-size: .8rem; }
+  .page-step { padding: 0 .75rem; }
 }
 
 /* Badges */

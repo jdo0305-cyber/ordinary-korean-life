@@ -286,4 +286,108 @@
         });
     }
   }
+
+  /* ---------- 7. Stories pagination (5 cards per page, all cards stay in the DOM) ---------- */
+  var storiesSection = doc.getElementById("stories");
+  var storiesGrid = storiesSection ? storiesSection.querySelector(".card-grid") : null;
+  var pager = doc.querySelector("[data-pagination]");
+
+  if (storiesSection && storiesGrid && pager) {
+    var storyCards = Array.prototype.slice.call(storiesGrid.querySelectorAll(".guide-card"));
+    var PER_PAGE = 5;
+    var totalStories = storyCards.length;
+    var totalPages = Math.max(1, Math.ceil(totalStories / PER_PAGE));
+    var currentPage = 1;
+
+    var pageStatus = pager.querySelector("[data-page-status]");
+    var pageNumbers = pager.querySelector("[data-page-numbers]");
+    var prevBtn = pager.querySelector("[data-page-prev]");
+    var nextBtn = pager.querySelector("[data-page-next]");
+
+    var readPageFromUrl = function () {
+      var n = 1;
+      try {
+        n = parseInt(new URLSearchParams(window.location.search).get("page"), 10);
+      } catch (e) { n = 1; }
+      if (!n || n < 1) n = 1;
+      if (n > totalPages) n = totalPages;
+      return n;
+    };
+
+    var renderPageNumbers = function () {
+      pager.hidden = totalPages <= 1;
+      if (!pageNumbers) return;
+      pageNumbers.textContent = "";
+      for (var i = 1; i <= totalPages; i++) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.className = "page-btn page-num" + (i === currentPage ? " is-current" : "");
+        btn.textContent = String(i);
+        btn.setAttribute("data-page", String(i));
+        btn.setAttribute("aria-label", "Page " + i);
+        if (i === currentPage) btn.setAttribute("aria-current", "page");
+        pageNumbers.appendChild(btn);
+      }
+    };
+
+    var showPage = function (page, opts) {
+      opts = opts || {};
+      if (page < 1) page = 1;
+      if (page > totalPages) page = totalPages;
+      currentPage = page;
+
+      var start = (page - 1) * PER_PAGE;
+      var end = Math.min(start + PER_PAGE, totalStories);
+      storyCards.forEach(function (card, index) {
+        if (index >= start && index < end) card.removeAttribute("hidden");
+        else card.setAttribute("hidden", "");
+      });
+
+      if (pageStatus) {
+        pageStatus.textContent =
+          totalStories === 0
+            ? "No stories yet"
+            : "Showing " + (start + 1) + "\u2013" + end + " of " + totalStories + " stories";
+      }
+      if (prevBtn) prevBtn.disabled = page === 1;
+      if (nextBtn) nextBtn.disabled = page === totalPages;
+      renderPageNumbers();
+
+      if (opts.updateUrl !== false && window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          if (page === 1) url.searchParams.delete("page");
+          else url.searchParams.set("page", String(page));
+          url.hash = "stories";
+          window.history.replaceState(null, "", url.toString());
+        } catch (e) { /* keep the URL as it is */ }
+      }
+
+      if (opts.scroll) {
+        var header = doc.querySelector(".site-header");
+        var offset = (header ? header.offsetHeight : 0) + 12;
+        var top = storiesSection.getBoundingClientRect().top +
+          (window.pageYOffset || doc.documentElement.scrollTop || 0) - offset;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "instant" : "smooth" });
+        } catch (e) {
+          window.scrollTo(0, Math.max(0, top));
+        }
+      }
+    };
+
+    pager.addEventListener("click", function (event) {
+      var target = event.target.closest ? event.target.closest("button") : null;
+      if (!target || target.disabled) return;
+      if (target.hasAttribute("data-page-prev")) showPage(currentPage - 1, { scroll: true });
+      else if (target.hasAttribute("data-page-next")) showPage(currentPage + 1, { scroll: true });
+      else if (target.hasAttribute("data-page")) {
+        var wanted = parseInt(target.getAttribute("data-page"), 10);
+        if (wanted && wanted !== currentPage) showPage(wanted, { scroll: true });
+      }
+    });
+
+    showPage(readPageFromUrl(), { updateUrl: false });
+  }
 })();
