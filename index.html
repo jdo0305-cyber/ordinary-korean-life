@@ -186,8 +186,13 @@
 <h2 id="stories-title">Stories from ordinary life, told in photos</h2>
 <p>Each post pairs real phone photos with the small explanations you'd only get from someone who lives here.</p>
 </div>
+<div class="filter-bar story-tabs" data-story-tabs="" role="group" aria-label="Filter stories by category">
+<button aria-pressed="true" class="chip" data-category-tab="all" type="button">All <span class="chip-count" data-category-count="all">(10)</span></button>
+<button aria-pressed="false" class="chip" data-category-tab="everyday" type="button">Everyday Life <span class="chip-count" data-category-count="everyday">(5)</span></button>
+<button aria-pressed="false" class="chip" data-category-tab="travel" type="button">Travel <span class="chip-count" data-category-count="travel">(5)</span></button>
+</div>
 <div class="card-grid">
-<article class="guide-card guide-card--featured">
+<article class="guide-card guide-card--featured" data-category="travel">
 <figure class="photo">
 <img alt="A two-photo split cover: the sun rising behind a dark island ridge over a copper-colored sea at left, and a hillside view of Tongyeong harbor with fishing boats and rooftops at right" decoding="async" height="1350" loading="eager" src="/assets/photos/tongyeong-hero.jpg" width="2400"/>
 </figure>
@@ -204,7 +209,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="everyday">
 <figure class="photo">
 <img alt="A two-photo split cover: trays of Norwegian salmon sashimi with 10% off stickers at left, and a shopper pushing a cart down a brightly lit Emart aisle at right" decoding="async" height="1350" loading="lazy" src="/assets/photos/emart-korea-hero.jpg" width="2400"/>
 </figure>
@@ -221,7 +226,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="everyday">
 <figure class="photo">
 <img alt="A multi-story Olive Young store in Korea on a December afternoon, its sign across the striped facade, green 2026 Olive Young Awards posters in the window and two small Christmas figures by the entrance" decoding="async" height="1600" loading="lazy" src="/assets/photos/olive-young-01.jpg" width="1200"/>
 </figure>
@@ -238,7 +243,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="everyday">
 <figure class="photo">
 <img alt="A CU convenience store in Korea at night, its green and white sign glowing over the entrance, a balloon arch in green and white, and a bright shop interior with sale posters and two shoppers outside the door" decoding="async" height="1600" loading="eager" src="/assets/photos/cu-korea-01.jpg" width="1200"/>
 </figure>
@@ -255,7 +260,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="travel">
 <figure class="photo">
 <img alt="A tall Christmas tree covered in gold lights and angel ornaments at Cheonggye Plaza in Seoul at night, next to a huge orange LED billboard that reads 25일(금) 5:59 PM, with the waterfall of Cheonggyecheon Stream below" decoding="async" height="1600" loading="lazy" src="/assets/photos/seoul-christmas-01.jpg" width="1200"/>
 </figure>
@@ -272,7 +277,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="everyday">
 <figure class="photo">
 <img alt="A tabletop burner with a black pot still under its lid, a plate of thinly sliced raw beef, a bowl of rice topped with a raw egg and chopped greens, kimchi and dipping sauce on a wooden table at a Korean restaurant" decoding="async" height="1200" loading="lazy" src="/assets/photos/shabu-lunch-01.jpg" width="1600"/>
 </figure>
@@ -289,7 +294,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="travel">
 <figure class="photo">
 <img alt="A field of pink, orange and yellow zinnias between two trees in front of a grassy Silla burial mound" decoding="async" height="901" loading="lazy" src="/assets/photos/gyeongju-06.jpg" width="1600"/>
 </figure>
@@ -306,7 +311,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="everyday">
 <figure class="photo">
 <img alt="The sun rising over the East Sea at Yeongildae in Pohang, with a traditional pavilion on stilts silhouetted at left and an orange path of light across the water" decoding="async" height="900" loading="lazy" src="/assets/photos/sun-sky-01.jpg" width="1600"/>
 </figure>
@@ -323,7 +328,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="travel">
 <figure class="photo">
 <img alt="A red lighthouse on a concrete breakwater surrounded by pale gray tetrapods, with dark blue East Sea water behind it" decoding="async" height="1600" loading="lazy" src="/assets/photos/eastcoast-01.jpg" width="1200"/>
 </figure>
@@ -340,7 +345,7 @@
 </div>
 </div>
 </article>
-<article class="guide-card">
+<article class="guide-card" data-category="travel">
 <figure class="photo">
 <img alt="A white lighthouse, fan palms and black basalt breakwater rocks with turquoise water on Jeju's coast in late March" decoding="async" height="1200" loading="lazy" src="/assets/photos/jeju-spring-01.jpg" width="1600"/>
 </figure>
@@ -359,7 +364,7 @@
 </article>
 </div>
 <nav aria-label="Stories pages" class="pagination" data-pagination hidden>
-<p aria-live="polite" class="pagination-status" data-page-status>Showing 1–5 of 10 stories</p>
+<p aria-live="polite" class="pagination-status" data-page-status>Showing 1–6 of 10 stories</p>
 <div class="pagination-controls">
 <button class="page-btn page-step" data-page-prev="" type="button">← Prev</button>
 <div class="page-numbers" data-page-numbers=""></div>

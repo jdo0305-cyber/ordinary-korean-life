@@ -1,7 +1,7 @@
 /* ==========================================================================
    Ordinary Korean Life — small, dependency-free interactions
    1. Mobile navigation toggle
-   2. Guide category filter on the home page (also honours ?cat=... in the URL)
+   2. Stories: category tabs (All / Everyday Life / Travel) + pagination (6 cards per page)
    3. Reading progress bar + TOC highlighting on guide pages
    4. Contact form: opens the visitor's email app (no backend required)
    5. Footer year
@@ -47,67 +47,154 @@
     });
   }
 
-  /* ---------- 2. Category filter (home page) ---------- */
-  var chips = Array.prototype.slice.call(doc.querySelectorAll(".chip[data-filter]"));
-  var cards = Array.prototype.slice.call(doc.querySelectorAll(".guide-card[data-categories]"));
-  var filterStatus = doc.querySelector("[data-filter-status]");
-  var emptyState = doc.querySelector("[data-empty-state]");
+  /* ---------- 2. Stories: category tabs + pagination (6 per page; all cards stay in the DOM) ---------- */
+  var storiesSection = doc.getElementById("stories");
+  var storiesGrid = storiesSection ? storiesSection.querySelector(".card-grid") : null;
+  var pager = doc.querySelector("[data-pagination]");
+  var categoryTabs = Array.prototype.slice.call(doc.querySelectorAll("[data-category-tab]"));
 
-  var LABELS = {
-    "all": "All stories",
-    "morning-commute": "Morning & Commute",
-    "home-table": "Home & Table",
-    "work-neighborhood": "Work & Neighborhood",
-    "weekends-family": "Weekends & Family"
-  };
+  if (storiesSection && storiesGrid) {
+    var storyCards = Array.prototype.slice.call(storiesGrid.querySelectorAll(".guide-card"));
+    var PER_PAGE = 6;
+    var CATEGORY_LABELS = { "all": "All", "everyday": "Everyday Life", "travel": "Travel" };
+    var activeCategory = "all";
+    var currentPage = 1;
+    var totalPages = 1;
 
-  function applyFilter(key, opts) {
-    opts = opts || {};
-    if (!cards.length) return;
-    if (!LABELS[key]) key = "all";
+    var pageStatus = pager ? pager.querySelector("[data-page-status]") : null;
+    var pageNumbers = pager ? pager.querySelector("[data-page-numbers]") : null;
+    var prevBtn = pager ? pager.querySelector("[data-page-prev]") : null;
+    var nextBtn = pager ? pager.querySelector("[data-page-next]") : null;
 
-    var shown = 0;
-    cards.forEach(function (card) {
-      var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-      var match = key === "all" || cats.indexOf(key) !== -1;
-      card.hidden = !match;
-      if (match) shown += 1;
+    var cardCategory = function (card) {
+      var value = card.getAttribute("data-category") || "";
+      return value === "everyday" || value === "travel" ? value : "";
+    };
+
+    // Counts come from the cards already in the markup.
+    var counts = { "all": storyCards.length, "everyday": 0, "travel": 0 };
+    storyCards.forEach(function (card) {
+      var cat = cardCategory(card);
+      if (cat) counts[cat] += 1;
+    });
+    categoryTabs.forEach(function (tab) {
+      var key = tab.getAttribute("data-category-tab");
+      var countEl = tab.querySelector("[data-category-count]");
+      if (countEl && typeof counts[key] === "number") countEl.textContent = "(" + counts[key] + ")";
     });
 
-    chips.forEach(function (chip) {
-      chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === key ? "true" : "false");
-    });
+    var categoryCards = function () {
+      if (activeCategory === "all") return storyCards.slice();
+      return storyCards.filter(function (card) { return cardCategory(card) === activeCategory; });
+    };
 
-    if (filterStatus) {
-      filterStatus.textContent =
-        key === "all"
-          ? "Showing all " + shown + " stories"
-          : "Showing " + shown + " stor" + (shown === 1 ? "y" : "ies") + " in " + LABELS[key];
-    }
-    if (emptyState) emptyState.hidden = shown !== 0;
+    var syncTabs = function () {
+      categoryTabs.forEach(function (tab) {
+        var pressed = tab.getAttribute("data-category-tab") === activeCategory;
+        tab.setAttribute("aria-pressed", pressed ? "true" : "false");
+      });
+    };
 
-    if (opts.updateUrl !== false && window.history && window.history.replaceState) {
-      var url = new URL(window.location.href);
-      if (key === "all") url.searchParams.delete("cat");
-      else url.searchParams.set("cat", key);
-      url.hash = opts.keepHash === false ? "" : "guides";
-      window.history.replaceState(null, "", url.toString());
-    }
-  }
+    var renderPageNumbers = function () {
+      if (!pager) return;
+      pager.hidden = totalPages <= 1;
+      if (!pageNumbers) return;
+      pageNumbers.textContent = "";
+      for (var i = 1; i <= totalPages; i++) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.className = "page-btn page-num" + (i === currentPage ? " is-current" : "");
+        btn.textContent = String(i);
+        btn.setAttribute("data-page", String(i));
+        btn.setAttribute("aria-label", "Page " + i);
+        if (i === currentPage) btn.setAttribute("aria-current", "page");
+        pageNumbers.appendChild(btn);
+      }
+    };
 
-  if (chips.length && cards.length) {
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        applyFilter(chip.getAttribute("data-filter"), { keepHash: false });
+    var showPage = function (page, opts) {
+      opts = opts || {};
+      var list = categoryCards();
+      totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (page < 1) page = 1;
+      if (page > totalPages) page = totalPages;
+      currentPage = page;
+
+      var start = (page - 1) * PER_PAGE;
+      var end = Math.min(start + PER_PAGE, list.length);
+      storyCards.forEach(function (card) { card.setAttribute("hidden", ""); });
+      list.slice(start, end).forEach(function (card) { card.removeAttribute("hidden"); });
+
+      if (pageStatus) {
+        pageStatus.textContent =
+          list.length === 0
+            ? "No stories in this category yet"
+            : "Showing " + (start + 1) + "\u2013" + end + " of " + list.length +
+              (activeCategory === "all" ? " stories" : " in " + CATEGORY_LABELS[activeCategory]);
+      }
+      if (prevBtn) prevBtn.disabled = page === 1;
+      if (nextBtn) nextBtn.disabled = page === totalPages;
+      syncTabs();
+      renderPageNumbers();
+
+      if (opts.updateUrl !== false && window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          if (activeCategory === "all") url.searchParams.delete("category");
+          else url.searchParams.set("category", activeCategory);
+          if (page === 1) url.searchParams.delete("page");
+          else url.searchParams.set("page", String(page));
+          url.hash = "stories";
+          window.history.replaceState(null, "", url.toString());
+        } catch (e) { /* keep the URL as it is */ }
+      }
+
+      if (opts.scroll) {
+        var header = doc.querySelector(".site-header");
+        var offset = (header ? header.offsetHeight : 0) + 12;
+        var top = storiesSection.getBoundingClientRect().top +
+          (window.pageYOffset || doc.documentElement.scrollTop || 0) - offset;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "instant" : "smooth" });
+        } catch (e) {
+          window.scrollTo(0, Math.max(0, top));
+        }
+      }
+    };
+
+    categoryTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-category-tab");
+        if (!CATEGORY_LABELS[key]) key = "all";
+        if (key === activeCategory && currentPage === 1) return;
+        activeCategory = key;
+        showPage(1, { scroll: false });
       });
     });
 
-    var initial = "all";
+    if (pager) {
+      pager.addEventListener("click", function (event) {
+        var target = event.target.closest ? event.target.closest("button") : null;
+        if (!target || target.disabled) return;
+        if (target.hasAttribute("data-page-prev")) showPage(currentPage - 1, { scroll: true });
+        else if (target.hasAttribute("data-page-next")) showPage(currentPage + 1, { scroll: true });
+        else if (target.hasAttribute("data-page")) {
+          var wanted = parseInt(target.getAttribute("data-page"), 10);
+          if (wanted && wanted !== currentPage) showPage(wanted, { scroll: true });
+        }
+      });
+    }
+
     try {
-      var param = new URLSearchParams(window.location.search).get("cat");
-      if (param && LABELS[param]) initial = param;
-    } catch (e) { /* very old browser: fall back to all */ }
-    applyFilter(initial, { updateUrl: false });
+      var params = new URLSearchParams(window.location.search);
+      var catParam = params.get("category");
+      if (catParam && CATEGORY_LABELS[catParam]) activeCategory = catParam;
+      var pageParam = parseInt(params.get("page"), 10);
+      showPage(pageParam || 1, { updateUrl: false });
+    } catch (e) {
+      showPage(1, { updateUrl: false });
+    }
   }
 
   /* ---------- 3. Reading progress + TOC active state ---------- */
@@ -285,109 +372,5 @@
           if (!(cache.todayDate === todayDate && typeof cache.today === "number")) paint(todayEl, null);
         });
     }
-  }
-
-  /* ---------- 7. Stories pagination (5 cards per page, all cards stay in the DOM) ---------- */
-  var storiesSection = doc.getElementById("stories");
-  var storiesGrid = storiesSection ? storiesSection.querySelector(".card-grid") : null;
-  var pager = doc.querySelector("[data-pagination]");
-
-  if (storiesSection && storiesGrid && pager) {
-    var storyCards = Array.prototype.slice.call(storiesGrid.querySelectorAll(".guide-card"));
-    var PER_PAGE = 5;
-    var totalStories = storyCards.length;
-    var totalPages = Math.max(1, Math.ceil(totalStories / PER_PAGE));
-    var currentPage = 1;
-
-    var pageStatus = pager.querySelector("[data-page-status]");
-    var pageNumbers = pager.querySelector("[data-page-numbers]");
-    var prevBtn = pager.querySelector("[data-page-prev]");
-    var nextBtn = pager.querySelector("[data-page-next]");
-
-    var readPageFromUrl = function () {
-      var n = 1;
-      try {
-        n = parseInt(new URLSearchParams(window.location.search).get("page"), 10);
-      } catch (e) { n = 1; }
-      if (!n || n < 1) n = 1;
-      if (n > totalPages) n = totalPages;
-      return n;
-    };
-
-    var renderPageNumbers = function () {
-      pager.hidden = totalPages <= 1;
-      if (!pageNumbers) return;
-      pageNumbers.textContent = "";
-      for (var i = 1; i <= totalPages; i++) {
-        var btn = doc.createElement("button");
-        btn.type = "button";
-        btn.className = "page-btn page-num" + (i === currentPage ? " is-current" : "");
-        btn.textContent = String(i);
-        btn.setAttribute("data-page", String(i));
-        btn.setAttribute("aria-label", "Page " + i);
-        if (i === currentPage) btn.setAttribute("aria-current", "page");
-        pageNumbers.appendChild(btn);
-      }
-    };
-
-    var showPage = function (page, opts) {
-      opts = opts || {};
-      if (page < 1) page = 1;
-      if (page > totalPages) page = totalPages;
-      currentPage = page;
-
-      var start = (page - 1) * PER_PAGE;
-      var end = Math.min(start + PER_PAGE, totalStories);
-      storyCards.forEach(function (card, index) {
-        if (index >= start && index < end) card.removeAttribute("hidden");
-        else card.setAttribute("hidden", "");
-      });
-
-      if (pageStatus) {
-        pageStatus.textContent =
-          totalStories === 0
-            ? "No stories yet"
-            : "Showing " + (start + 1) + "\u2013" + end + " of " + totalStories + " stories";
-      }
-      if (prevBtn) prevBtn.disabled = page === 1;
-      if (nextBtn) nextBtn.disabled = page === totalPages;
-      renderPageNumbers();
-
-      if (opts.updateUrl !== false && window.history && window.history.replaceState) {
-        try {
-          var url = new URL(window.location.href);
-          if (page === 1) url.searchParams.delete("page");
-          else url.searchParams.set("page", String(page));
-          url.hash = "stories";
-          window.history.replaceState(null, "", url.toString());
-        } catch (e) { /* keep the URL as it is */ }
-      }
-
-      if (opts.scroll) {
-        var header = doc.querySelector(".site-header");
-        var offset = (header ? header.offsetHeight : 0) + 12;
-        var top = storiesSection.getBoundingClientRect().top +
-          (window.pageYOffset || doc.documentElement.scrollTop || 0) - offset;
-        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        try {
-          window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "instant" : "smooth" });
-        } catch (e) {
-          window.scrollTo(0, Math.max(0, top));
-        }
-      }
-    };
-
-    pager.addEventListener("click", function (event) {
-      var target = event.target.closest ? event.target.closest("button") : null;
-      if (!target || target.disabled) return;
-      if (target.hasAttribute("data-page-prev")) showPage(currentPage - 1, { scroll: true });
-      else if (target.hasAttribute("data-page-next")) showPage(currentPage + 1, { scroll: true });
-      else if (target.hasAttribute("data-page")) {
-        var wanted = parseInt(target.getAttribute("data-page"), 10);
-        if (wanted && wanted !== currentPage) showPage(wanted, { scroll: true });
-      }
-    });
-
-    showPage(readPageFromUrl(), { updateUrl: false });
   }
 })();

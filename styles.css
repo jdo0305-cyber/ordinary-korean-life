@@ -298,7 +298,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip-count { font-weight: 500; opacity: .72; }
+.chip[aria-pressed="true"] .chip-count { opacity: .82; }
 .filter-status { margin: 0 0 1.1rem; font-size: .86rem; color: var(--muted); }
+/* Category tabs directly above the Stories grid (All / Everyday Life / Travel) */
+.story-tabs { margin-bottom: 1.5rem; }
+.story-tabs .chip { white-space: nowrap; }
+@media (max-width: 480px) {
+  .story-tabs { gap: .4rem; }
+  .story-tabs .chip { padding: .42rem .75rem; font-size: .84rem; }
+}
 
 /* ---------- Guide cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -341,7 +350,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   border-radius: var(--radius); color: var(--muted); background: #fff;
 }
 
-/* ---------- Stories pagination (5 cards per page) ---------- */
+/* ---------- Stories pagination (6 cards per page, within the active category tab) ---------- */
 .pagination {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .9rem 1.5rem; margin-top: 2rem; padding-top: 1.35rem; border-top: 1px solid var(--line);
