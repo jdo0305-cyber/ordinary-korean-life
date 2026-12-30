@@ -499,12 +499,11 @@ figure { margin-left: 0; margin-right: 0; }
 }
 .video-card video {
   display: block; width: auto; max-width: 100%; height: auto;
-  max-height: min(72vh, 640px); aspect-ratio: 9 / 16;
+  max-height: min(65vh, 520px); aspect-ratio: 3 / 4; object-fit: cover;
   margin: 0 auto; background: var(--ink);
 }
 .video-card figcaption { padding: .7rem .95rem; font-size: .84rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); }
 .video-card figcaption strong { color: var(--ink); }
-@media (max-width: 640px) { .video-card video { width: 100%; max-height: none; } }
 
 /* Photo-slot strip on the home page "how it works" block */
 .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 1.4rem; }
