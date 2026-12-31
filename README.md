@@ -3,7 +3,7 @@
 **Ordinary Daily Life in Korea — Real Photos, Real Stories.**
 An English-language photo journal about ordinary family life in Korea — everyday routines and weekend and seasonal outings — written by an ordinary working dad in Pohang (byline: "J., a dad in Pohang").
 
-Pure static HTML + CSS + a small vanilla JS file. No build step, no framework, no external fonts or trackers. Upload the folder as-is and it runs on Cloudflare Pages (or Cloudflare Workers static assets via `wrangler.jsonc`).
+Pure static HTML + CSS + a small vanilla JS file. No build step, no framework, no external fonts. Upload the folder as-is and it runs on Cloudflare Pages (or Cloudflare Workers static assets via `wrangler.jsonc`).
 
 ## Concept in one line
 
@@ -84,5 +84,6 @@ npx wrangler deploy
 ## Notes
 
 - No external requests for assets: system fonts only (`-apple-system`, `Segoe UI`, Georgia etc.), so pages load fast anywhere. The footer visitor counter calls `abacus.jasoncameron.dev` from the browser.
+- Analytics: `analytics.js` loads Microsoft Clarity and Google Analytics 4, except for visitors in the EEA, the UK and Switzerland (there is no consent banner). New pages need only `<script defer src="/analytics.js"></script>`; never paste the Clarity or gtag snippets inline.
 - JS is progressive: with JavaScript disabled, all pages and links still work.
 - Prices and everyday details in the stories are dated and sourced at the end of each story.
