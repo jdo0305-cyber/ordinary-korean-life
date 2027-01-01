@@ -173,6 +173,17 @@
       });
     });
 
+    // Hero shortcut buttons: slide down to Stories on the matching tab.
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-stories-jump]"), function (btn) {
+      btn.addEventListener("click", function (event) {
+        var key = btn.getAttribute("data-stories-jump");
+        if (!CATEGORY_LABELS[key]) key = "all";
+        event.preventDefault();
+        activeCategory = key;
+        showPage(1, { scroll: true });
+      });
+    });
+
     if (pager) {
       pager.addEventListener("click", function (event) {
         var target = event.target.closest ? event.target.closest("button") : null;

@@ -226,21 +226,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .eyebrow { gap: .4rem; margin-bottom: .8rem; font-size: .64rem; letter-spacing: .075em; }
   .hero h1 { font-size: 2rem; margin-bottom: .8rem; }
   .hero .lead { font-size: 1rem; line-height: 1.6; margin-bottom: 1.3rem; }
-  .hero-actions { margin-bottom: 1.3rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; gap: .55rem; margin-bottom: 1.6rem; }
+  .hero-actions .btn { width: 100%; padding: .78rem 1rem; font-size: .95rem; }
   .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
   .hero-facts li { font-size: .74rem; }
   .hero-facts strong { font-size: .95rem; }
-}
-@media (max-width: 480px) {
-  .hero-actions { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: .5rem; }
-  .hero-actions .btn { width: 100%; padding: .7rem .3rem; font-size: .82rem; white-space: nowrap; }
-}
-@media (max-width: 370px) {
-  .hero-actions .btn { padding: .66rem .2rem; font-size: .78rem; }
-}
-@media (max-width: 340px) {
-  .hero-actions { grid-template-columns: 1fr; }
-  .hero-actions .btn { padding: .7rem .3rem; font-size: .85rem; }
 }
 
 /* ---------- Sections ---------- */
