@@ -1,7 +1,8 @@
 /* ==========================================================================
    Ordinary Korean Life — small, dependency-free interactions
    1. Mobile navigation toggle
-   2. Stories: category tabs (All / Everyday Life / Travel) + pagination (6 cards per page)
+   2. Stories: category tabs (All / Korea vs US Prices / Everyday Life / Family Travel / Places Beyond Seoul)
+      + pagination (6 cards per page)
    3. Reading progress bar + TOC highlighting on guide pages
    4. Contact form: opens the visitor's email app (no backend required)
    5. Footer year
@@ -47,7 +48,7 @@
     });
   }
 
-  /* ---------- 2. Stories: category tabs + pagination (6 per page; all cards stay in the DOM) ---------- */
+  /* ---------- 2. Stories: 4 category tabs + pagination (6 per page; all cards stay in the DOM) ---------- */
   var storiesSection = doc.getElementById("stories");
   var storiesGrid = storiesSection ? storiesSection.querySelector(".card-grid") : null;
   var pager = doc.querySelector("[data-pagination]");
@@ -56,7 +57,13 @@
   if (storiesSection && storiesGrid) {
     var storyCards = Array.prototype.slice.call(storiesGrid.querySelectorAll(".guide-card"));
     var PER_PAGE = 6;
-    var CATEGORY_LABELS = { "all": "All", "everyday": "Everyday Life", "travel": "Travel" };
+    var CATEGORY_LABELS = {
+      "all": "All",
+      "prices": "Korea vs US Prices",
+      "everyday": "Everyday Life",
+      "family-travel": "Family Travel",
+      "beyond-seoul": "Places Beyond Seoul"
+    };
     var activeCategory = "all";
     var currentPage = 1;
     var totalPages = 1;
@@ -68,11 +75,11 @@
 
     var cardCategory = function (card) {
       var value = card.getAttribute("data-category") || "";
-      return value === "everyday" || value === "travel" ? value : "";
+      return value !== "all" && CATEGORY_LABELS[value] ? value : "";
     };
 
     // Counts come from the cards already in the markup.
-    var counts = { "all": storyCards.length, "everyday": 0, "travel": 0 };
+    var counts = { "all": storyCards.length, "prices": 0, "everyday": 0, "family-travel": 0, "beyond-seoul": 0 };
     storyCards.forEach(function (card) {
       var cat = cardCategory(card);
       if (cat) counts[cat] += 1;
@@ -173,7 +180,8 @@
       });
     });
 
-    // Hero shortcut buttons: slide down to Stories on the matching tab.
+    // Hero shortcut buttons (Korea vs US Prices / Places Koreans Actually Visit / Everyday Life in Korea):
+    // slide down to Stories on the matching tab and keep ?category=... in the URL.
     Array.prototype.forEach.call(doc.querySelectorAll("[data-stories-jump]"), function (btn) {
       btn.addEventListener("click", function (event) {
         var key = btn.getAttribute("data-stories-jump");
