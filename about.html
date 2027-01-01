@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Ordinary Korean Life — Real Photos, Real Stories from Everyday Korea</title>
-  <meta name="description" content="Ordinary Korean Life is a photo journal about ordinary family life in Korea — everyday routines and the weekend and seasonal outings we take — written by a regular dad in Pohang, with real photos and honest notes.">
+  <title>About Ordinary Korean Life — A Korean Family in Pohang, Real Photos, Real Prices</title>
+  <meta name="description" content="A photo journal by an ordinary Korean family in Pohang, South Korea: real phone photos, real store and travel prices, in simple English for readers in the US.">
   <!-- SITE_URL: https://ordinary-korean-life.jdo0305.workers.dev -->
   <link rel="canonical" href="https://ordinary-korean-life.jdo0305.workers.dev/about">
+  <link rel="alternate" type="application/rss+xml" title="Ordinary Korean Life" href="https://ordinary-korean-life.jdo0305.workers.dev/feed.xml">
   <meta name="theme-color" content="#0f1d2e">
   <meta name="robots" content="index, follow">
 
   <meta property="og:site_name" content="Ordinary Korean Life">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About Ordinary Korean Life — Ordinary Daily Life in Korea">
-  <meta property="og:description" content="A photo journal about ordinary family life in Korea — everyday routines and seasonal outings — written by a regular dad in Pohang.">
+  <meta property="og:title" content="About Ordinary Korean Life — A Korean Family in Pohang">
+  <meta property="og:description" content="Real phone photos, real store and travel prices — an ordinary Korean family in Pohang, South Korea, explaining everyday life in simple English for readers in the US.">
   <meta property="og:url" content="https://ordinary-korean-life.jdo0305.workers.dev/about">
   <meta property="og:image" content="https://ordinary-korean-life.jdo0305.workers.dev/assets/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Ordinary Korean Life">
-  <meta name="twitter:description" content="Ordinary Daily Life in Korea — Real Photos, Real Stories.">
+  <meta name="twitter:description" content="Real phone photos and real prices from an ordinary Korean family in Pohang, South Korea — in simple English for readers in the US.">
   <meta name="twitter:image" content="https://ordinary-korean-life.jdo0305.workers.dev/assets/og-default.png">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +38,8 @@
         "@id": "https://ordinary-korean-life.jdo0305.workers.dev/about#webpage",
         "url": "https://ordinary-korean-life.jdo0305.workers.dev/about",
         "name": "About Ordinary Korean Life",
-        "description": "Ordinary Korean Life is a photo journal about ordinary family life in Korea — everyday routines and seasonal outings — written by a regular dad in Pohang.",
+        "description": "A photo journal by an ordinary Korean family in Pohang, South Korea: real phone photos, real store and travel prices, in simple English for readers in the US.",
+        "dateModified": "2027-01-01",
         "inLanguage": "en",
         "about": { "@id": "https://ordinary-korean-life.jdo0305.workers.dev/#organization" }
       },
@@ -62,6 +64,20 @@
     ]
   }
   </script>
+  <style>
+    /* About page only — quick facts, category cards and update line. */
+    .about-facts { list-style: none; margin: 0 0 1.7rem; padding: 0; display: grid; gap: .7rem; }
+    .about-facts li { margin: 0; padding: .8rem .95rem .8rem 1rem; background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); font-size: .97rem; line-height: 1.62; }
+    .about-facts li strong { color: var(--ink); font-weight: 700; }
+    .article-body .about-updated { margin: 0 0 .55rem; font-size: .86rem; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+    .article-body .about-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0 1.8rem; }
+    .article-body .about-cats .cat-card, .article-body .about-cats .cat-card:hover { text-decoration: none; }
+    .article-body .about-cats .cat-card h3 { margin: 0; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; line-height: 1.28; letter-spacing: -.005em; scroll-margin-top: 0; }
+    .article-body .about-cats .cat-card p { margin: 0; flex: 1; font-size: .89rem; line-height: 1.55; color: var(--muted); }
+    .article-body .about-cats .cat-card .cat-link { margin-top: .35rem; font-size: .85rem; font-weight: 700; color: var(--accent-dark); }
+    .about-follow { margin-top: 2.2rem; }
+    @media (max-width: 540px) { .article-body .about-cats { grid-template-columns: 1fr; } }
+  </style>
 <script defer src="/analytics.js"></script>
 </head>
 <body>
@@ -98,7 +114,7 @@
           </ol>
         </nav>
         <h1>About Ordinary Korean Life</h1>
-        <p class="dek">Ordinary Daily Life in Korea — Real Photos, Real Stories. A photo journal written by a regular working dad in Pohang, on Korea's east coast.</p>
+        <p class="dek">An ordinary Korean family in Pohang, South Korea — real phone photos and real prices, written in simple English for readers in the US.</p>
       </div>
     </header>
 
@@ -106,23 +122,45 @@
       <div class="container narrow">
         <div class="article-body">
           <h2>What this site is</h2>
-          <p><strong>Ordinary Korean Life</strong> is an English-language photo journal about <strong>ordinary family life in Korea</strong>. It's mostly the everyday things that make up a Korean family's life: the 7:30 a.m. kitchen, the cart at the neighborhood grocery store, the office lunch, the Sunday park, the takeout chicken at the end of the weekend. And when we take a day off, we bring the camera along too — the places Koreans actually travel to: a spring flower trip to Jeju, a quiet late-autumn afternoon on the Yeongdeok coast, a winter weekend in Tongyeong, and whatever the season offers next.</p>
-          <p>It's written by an ordinary working dad in his forties — married, two kids, one apartment in a mid-sized city — with the photos he actually takes during the week and on our days out. We share the small details and then explain the "why" behind them: why there's a second fridge for kimchi, why the shopping cart needs a ₩100 coin, why kids' cafés require socks, why the big supermarket is shut on the second Sunday of the month.</p>
-
-          <h2>Where it comes from</h2>
-          <p>The idea started with a simple question: if a friend from abroad came to stay with us for a week, what would they find strangest — and most interesting — about our normal life? It wouldn't be the famous sights. It would be the things we don't even notice anymore. So we started photographing our own days and writing them down, one ordinary routine at a time.</p>
-
-          <h2>What you'll find here</h2>
-          <p>The journal is still young: right now there are a handful of photo stories — weekend and seasonal outings, an office lunch, and a couple of price-tag tours of the stores we actually shop at. As more everyday stories are added, we plan to sort them into a few simple themes like these:</p>
-          <ul>
-            <li><strong>Morning &amp; Commute</strong> — waking up, breakfast, apartment life, the drive or bus to work. <em>(planned)</em></li>
-            <li><strong>Home &amp; Table</strong> — what a family actually buys at the grocery store, home cooking, side dishes, the kimchi fridge. <em>(planned)</em></li>
-            <li><strong>Work &amp; Neighborhood</strong> — office lunches, the corner café, the walk home through familiar streets and shop signs. Our <a href="/guides/korean-office-lunch-shabu-kalguksu">office lunch story</a> is the first one here.</li>
-            <li><strong>Weekends &amp; Family</strong> — Sunday parks, seasonal days out, road trips, delivery food and the seasons changing around us — the theme our first stories belong to.</li>
+          <p><strong>Ordinary Korean Life</strong> is an English-language photo journal written by an <strong>ordinary Korean family living in Pohang, South Korea</strong>, on the country's east coast. We're a working dad in his forties, his wife and two kids, writing about the everyday things that make up our life: the 7:30 a.m. kitchen, the cart at the neighborhood grocery store, an office lunch, the shelf prices at Olive Young, CU and Emart, and the places we actually go when we take a day off.</p>
+          <ul class="about-facts">
+            <li><strong>A regular Korean family in Pohang, South Korea.</strong> Not a travel agency and not an expat blog — just an ordinary family in a mid-sized city on Korea's east coast, sharing what our week actually looks like.</li>
+            <li><strong>Real phone photos and real prices only.</strong> Every photo was taken by us on our phones, and every price is one we read on a shelf tag or paid ourselves. No AI-generated images, no stock photos, no made-up prices.</li>
+            <li><strong>Simple English for readers in the US.</strong> We write in US English and plain words, give US dollars next to every won price, and use US units (°F, miles, ounces) so everything makes sense from America.</li>
+            <li><strong>Follow along.</strong> The photos and short reels also go on Instagram at <a href="https://www.instagram.com/ordinary.korean.life/" target="_blank" rel="noopener noreferrer">@ordinary.korean.life</a>, and you can subscribe to new stories with our RSS feed at <a href="/feed.xml">/feed.xml</a>.</li>
           </ul>
 
+          <h2>The stories so far</h2>
+          <p class="about-updated">Updated <time datetime="2027-01-01">Jan 1, 2027</time> · 13 stories published · 4 live categories</p>
+          <p>We've published <strong>13 stories</strong> so far, sorted into <strong>four categories</strong>. Pick a category to see those stories on the home page:</p>
+          <div class="cat-grid about-cats">
+            <a class="cat-card" href="/?category=prices#stories">
+              <h3>Korea vs US Prices</h3>
+              <p>Shelf tag by shelf tag at Olive Young, CU and Emart — Korean prices next to what the same things cost in the US.</p>
+              <span class="cat-link">3 stories →</span>
+            </a>
+            <a class="cat-card" href="/?category=everyday#stories">
+              <h3>Everyday Life</h3>
+              <p>A $10.50 office lunch in Pohang and sunrise-and-sunset photos from an ordinary week on the east coast.</p>
+              <span class="cat-link">2 stories →</span>
+            </a>
+            <a class="cat-card" href="/?category=family-travel#stories">
+              <h3>Family Travel</h3>
+              <p>The trips we take as a family: Andong, Seoul in winter, a free Christmas lantern festival and Jeju in late March.</p>
+              <span class="cat-link">4 stories →</span>
+            </a>
+            <a class="cat-card" href="/?category=beyond-seoul#stories">
+              <h3>Places Beyond Seoul</h3>
+              <p>Our own Pohang rail trail, Tongyeong, Gyeongju and a quiet stretch of the east coast — places Koreans actually visit.</p>
+              <span class="cat-link">4 stories →</span>
+            </a>
+          </div>
+
+          <h2>Where it comes from</h2>
+          <p>The idea started with a simple question: if a friend from abroad came to stay with us for a week, what would they find strangest — and most interesting — about our normal life? It wouldn't be the famous sights. It would be the things we don't even notice anymore: why there's a second fridge for kimchi, why the shopping cart needs a ₩100 coin, why kids' cafés require socks, why the big supermarket is shut on the second Sunday of the month. So we started photographing our own days and writing them down, one ordinary routine at a time.</p>
+
           <h2>How we work</h2>
-          <p>Every story starts with photos from our own week. We don't use stock images, and we don't pretend our lives are more glamorous than they are. When a story mentions a price or a rule, we check it against the latest official or retail data (for example, Korea's KAMIS grocery price averages) and show the date we checked it. When something is just our family's habit, we say so.</p>
+          <p>Every story starts with photos from our own week, taken on our phones. We don't use stock images or AI-generated pictures, and we don't pretend our lives are more glamorous than they are. Prices come from the shelf tags, receipts and tickets we photographed ourselves: we show the date we saw them and convert won to US dollars at the exchange rate noted in the story. When something is just our family's habit, we say so.</p>
           <p>We keep our family's privacy as well: we don't publish our real names, where we work, our children's schools or clear photos of our kids' faces. The photos are of ordinary places and ordinary things — a kitchen counter, a shopping cart, a park bench — so that readers can see real Korean life without our family becoming part of the show.</p>
 
           <h2>Editorial independence</h2>
@@ -131,16 +169,22 @@
           <h2>Corrections and questions</h2>
           <p>If something is out of date or wrong, tell us — include the page URL and, if you can, a link to the source. Questions about everyday Korean life are welcome too; if the answer is useful to other readers, it may become a story. Use our <a href="/contact">contact page</a>.</p>
 
-          <h2>Follow along</h2>
-          <p>New stories are published on this site first, and the photos and short reels also go up on Instagram: <a href="https://www.instagram.com/ordinary.korean.life/" target="_blank" rel="noopener noreferrer">@ordinary.korean.life</a>.</p>
-          <p class="follow-cta"><a class="ig-btn" href="https://www.instagram.com/ordinary.korean.life/" target="_blank" rel="noopener noreferrer"><span class="ig-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradAbout" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".25" stop-color="#e6683c"/><stop offset=".5" stop-color="#dc2743"/><stop offset=".75" stop-color="#cc2366"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igGradAbout)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/></g><circle cx="16.6" cy="7.4" r="1.05" fill="#fff"/></svg></span><span class="ig-btn-txt"><strong>Instagram</strong><em>@ordinary.korean.life</em></span></a></p>
-
           <div class="author-box">
             <span class="author-avatar" aria-hidden="true">J</span>
             <div>
               <strong>J., a dad in Pohang</strong>
               <p>Words and photos by an ordinary working dad in Pohang, Gyeongsangbuk-do, Republic of Korea. No real names — just our family's photos and notes from everyday life here.</p>
             </div>
+          </div>
+        </div>
+
+        <div class="follow-box about-follow">
+          <p class="follow-box-eyebrow">Follow along</p>
+          <h2>Get the next real Korea story</h2>
+          <p class="follow-box-lead">New photo stories from our ordinary life in Pohang go up here first — shop prices, everyday meals and the places we actually go. Follow on Instagram, or subscribe with RSS.</p>
+          <div class="follow-actions">
+            <a class="ig-btn" href="https://www.instagram.com/ordinary.korean.life/" target="_blank" rel="noopener noreferrer"><span class="ig-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradAboutFollow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".25" stop-color="#e6683c"/><stop offset=".5" stop-color="#dc2743"/><stop offset=".75" stop-color="#cc2366"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igGradAboutFollow)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/></g><circle cx="16.6" cy="7.4" r="1.05" fill="#fff"/></svg></span><span class="ig-btn-txt"><strong>Follow our ordinary Korean life on Instagram</strong><em>@ordinary.korean.life</em></span></a>
+            <a class="rss-btn" href="/feed.xml"><span class="rss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="#fff"><circle cx="5.2" cy="18.8" r="2.1"/><path d="M3.1 10.9v3.4c3.9 0 7.1 3.2 7.1 7.1h3.4c0-5.8-4.7-10.5-10.5-10.5Z"/><path d="M3.1 4.7v3.4c7.1 0 12.8 5.7 12.8 12.8h3.4C19.3 11.7 12.3 4.7 3.1 4.7Z"/></svg></span><span class="rss-btn-txt"><strong>Get one real Korea story every week</strong><em><span class="rss-tag">RSS</span>Add to any feed reader</em></span></a>
           </div>
         </div>
       </div>
