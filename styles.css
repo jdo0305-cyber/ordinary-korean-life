@@ -615,6 +615,36 @@ figure { margin-left: 0; margin-right: 0; }
 .table-wrap td strong { white-space: nowrap; }
 .table-note { margin: -.9rem 0 1.8rem; font-size: .8rem; color: var(--muted); }
 
+/* Quick Answer box for price stories */
+.quick-answer {
+  background: #fff; border: 1px solid var(--line-strong); border-top: 4px solid var(--accent);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  padding: 1.15rem 1.3rem 1.05rem; margin: 1.5rem 0 1.2rem;
+}
+.quick-answer > h2 {
+  font-family: var(--font-sans); font-size: .8rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark);
+  margin: 0 0 .2rem; padding: 0; scroll-margin-top: 0;
+}
+.quick-answer > h2::after { display: none; }
+.quick-answer .quick-answer-date { margin: 0 0 .85rem; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.quick-answer .quick-answer-date strong { color: var(--ink); }
+.quick-answer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem 1.3rem; margin-bottom: .95rem; }
+.quick-answer-grid h3 {
+  font-family: var(--font-sans); font-size: .74rem; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink); margin: 0 0 .35rem;
+}
+.quick-answer-grid ul { margin: 0; padding-left: 1.1em; }
+.quick-answer-grid li, .quick-answer-grid p { font-size: .93rem; line-height: 1.55; margin: 0 0 .35rem; word-break: keep-all; }
+.quick-answer-grid li:last-child, .quick-answer-grid p:last-child { margin-bottom: 0; }
+.quick-answer a.quick-answer-link { font-weight: 700; font-size: .92rem; padding: .62rem 1.05rem; }
+.quick-answer .quick-answer-note { margin: .7rem 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+#price-table { scroll-margin-top: 92px; }
+@media (max-width: 560px) {
+  .quick-answer { padding: 1rem 1rem .95rem; }
+  .quick-answer-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}
+
 /* FAQ */
 .faq-list { margin: 1.2rem 0 1.6rem; display: grid; gap: .65rem; }
 .faq-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
